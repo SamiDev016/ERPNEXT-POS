@@ -147,6 +147,7 @@ pos_ar.PointOfSale.Controller = class {
 			)
 			throw new Error("there is no customer")
 		}
+		
 		//check price list
 		if (this.appData.appData.price_lists.length > 0) {
 			this.defaultPriceList.name = this.appData.appData.pos_profile.selling_price_list

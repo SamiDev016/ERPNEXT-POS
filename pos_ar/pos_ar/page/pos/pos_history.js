@@ -640,14 +640,14 @@ pos_ar.PointOfSale.pos_history = class {
 				</style>
 			`;
 	
-			let logo = ''
-			if(this.company.name == "OPTILENS TIZIOUZOU" || this.company.name == "OPTILENS AZAZGA" ){
-				logo = '/assets/pos_ar/images/nacimolens.jpg'
-			}else if(  this.company.name == "OPTILENS BLIDA DRISS"){
-				logo = '/assets/pos_ar/images/blida-driss.jpg'
-			}else{
-				logo = '/assets/pos_ar/images/logo.jpg'
-			}
+			let logo = this.company.custom_logo;
+			// if(this.company.name == "OPTILENS TIZIOUZOU" || this.company.name == "OPTILENS AZAZGA" ){
+			// 	logo = '/assets/pos_ar/images/nacimolens.jpg'
+			// }else if(  this.company.name == "OPTILENS BLIDA DRISS"){
+			// 	logo = '/assets/pos_ar/images/blida-driss.jpg'
+			// }else{
+			// 	logo = '/assets/pos_ar/images/logo.jpg'
+			// }
 
 			// Generate receipt HTML
 			let receiptHTML = `
@@ -657,13 +657,15 @@ pos_ar.PointOfSale.pos_history = class {
 						<img src="${logo}" alt="Company Logo" onerror="this.style.display='none';">
 					</div>`
 
-				if(this.company.name == "OPTILENS AZAZGA"){
-					receiptHTML +=		
-						`<div class="company-name"> NacimoLens AZAZGA </div>`
-				}else if(this.company.name != "OPTILENS TIZIOUZOU"){
-					receiptHTML +=		
-						`<div class="company-name">${this.company.company_name}</div>`
-				}
+				// if(this.company.name == "OPTILENS AZAZGA"){
+				// 	receiptHTML +=		
+				// 		`<div class="company-name"> NacimoLens AZAZGA </div>`
+				// }else if(this.company.name != "OPTILENS TIZIOUZOU"){
+				// 	receiptHTML +=		
+				// 		`<div class="company-name">${this.company.company_name}</div>`
+				// }
+				receiptHTML +=		
+					`<div class="company-name">${this.company.custom_printing_name}</div>`
 
 			receiptHTML +=	
 			`
